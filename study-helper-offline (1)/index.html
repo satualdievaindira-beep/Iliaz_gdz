@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Помощник по учёбе — офлайн</title><meta name="theme-color" content="#4f46e5"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>🎓 Помощник по учёбе</h1><span id="net">офлайн-режим</span></header>
+<nav><button class="on" data-t="math">➗ Математика</button><button data-t="geo">📐 Геометрия</button><button data-t="phy">⚡ Физика</button><button data-t="chem">🧪 Химия</button><button data-t="rus">📖 Русский</button><button data-t="kyr">🇰🇬 Кыргыз тили</button></nav>
+<main>
+<section id="math" class="tab on"><h2>Алгебра: уравнения, системы, выражения</h2>
+<textarea id="mq" rows="3" placeholder="Например: 2x^2-5x+3=0   или   x+y=5; x-y=1   или   sqrt(16)+3*2"></textarea>
+<div class="keys"></div>
+<div class="row"><button class="pri" id="solve">Решить</button><label class="btn">📷 Сфотографировать<input type="file" id="cam" accept="image/*" capture="environment" hidden></label><label class="btn alt">🖼 Из галереи<input type="file" id="gal" accept="image/*" hidden></label></div>
+<div class="chips"><b>Примеры:</b> <button>x^2-5x+6=0</button><button>3x+7=22</button><button>x+y=10; x-y=2</button><button>sin(pi/6)+2^3</button><button>x^3-6x^2+11x-6=0</button></div>
+<img id="prev" hidden alt="Фото задачи"><div class="row"><button id="recrop" hidden>✂️ Обрезать заново</button></div><p id="ocr" class="muted"></p><div id="mres" class="res"></div></section>
+
+<section id="geo" class="tab"><h2>Геометрия: площади, периметры, объёмы</h2><select id="gsel"></select><div id="gin" class="grid"></div><div class="row"><button class="pri" id="gcalc">Вычислить</button></div><div id="gres" class="res"></div></section>
+
+<section id="phy" class="tab"><h2>Физика: формулы</h2><select id="psel"></select><p class="muted">Заполните все поля, кроме одного — оно найдётся. Единицы СИ, g = 9,81 м/с².</p><div id="pin" class="grid"></div><div class="row"><button class="pri" id="pcalc">Найти</button></div><div id="pres" class="res"></div></section>
+
+<section id="chem" class="tab"><h2>Химия</h2>
+<h3>Молярная масса</h3><div class="row"><input id="cm" placeholder="Ca(OH)2, H2SO4, Al2(SO4)3"><button class="pri" id="cmb">Посчитать</button></div><div id="cmr" class="res"></div>
+<h3>Расстановка коэффициентов</h3><div class="row"><input id="cb" placeholder="Fe+O2=Fe2O3"><button class="pri" id="cbb">Уравнять</button></div><div id="cbr" class="res"></div>
+<h3>Таблица элементов</h3><input id="cs" placeholder="Поиск: Fe, железо, 26…"><div id="ct" class="tbl"></div></section>
+
+<section id="rus" class="tab"><h2>Русский язык</h2><input class="srch" data-l="rl" placeholder="Поиск по правилам…"><div id="rl"></div><h3>Мини-тест</h3><div id="rq" class="quiz"></div></section>
+
+<section id="kyr" class="tab"><h2>Кыргыз тили</h2><input class="srch" data-l="kl" placeholder="Правила…"><div id="kl"></div><h3>Словарь рус ⇄ кырг</h3><input id="ks" placeholder="Поиск: книга / китеп…"><div id="kd" class="tbl"></div><h3>Мини-тест</h3><div id="kq" class="quiz"></div></section>
+</main>
+<div id="crop" hidden><div class="cbox"><b>✂️ Выделите одну задачу рамкой</b><p class="muted">Тяните за углы, двигайте рамку или проведите новую. Чем точнее рамка — тем лучше распознавание.</p><canvas id="cv"></canvas><div class="row"><button id="cRot">↻ Повернуть</button><button id="cAll">Без обрезки</button><button id="cNo">Отмена</button><button class="pri" id="cOk">Обрезать и распознать</button></div></div></div><script src="app.js"></script></body></html>

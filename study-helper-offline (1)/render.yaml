@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: study-helper
+    runtime: static
+    buildCommand: npm install && node scripts/build.js
+    staticPublishPath: ./dist

@@ -1,0 +1,20 @@
+// Собирает папку dist/: сайт + локальный OCR (Tesseract.js), чтобы всё работало без интернета.
+const fs=require('fs'),path=require('path');
+const D='dist',V=path.join(D,'vendor','ocr');
+fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(path.join(V,'core'),{recursive:true});fs.mkdirSync(path.join(V,'lang'),{recursive:true});
+for(const f of['index.html','style.css','app.js','sw.js','manifest.json','icon.svg'])fs.copyFileSync(f,path.join(D,f));
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const nm='node_modules',files=[];
+const put=(src,dst,name)=>{fs.copyFileSync(src,path.join(V,dst));files.push(dst);console.log('+',dst,Math.round(fs.statSync(src).size/1024)+' KB')};
+put(path.join(nm,'tesseract.js/dist/tesseract.min.js'),'tesseract.min.js');
+put(path.join(nm,'tesseract.js/dist/worker.min.js'),'worker.min.js');
+const core=fs.readdirSync(path.join(nm,'tesseract.js-core')).filter(f=>/^tesseract-core.*\.(js|wasm)$/.test(f));
+core.forEach(f=>fs.copyFileSync(path.join(nm,'tesseract.js-core',f),path.join(V,'core',f)));
+core.filter(f=>/lstm/.test(f)).forEach(f=>files.push('core/'+f));
+const all=walk(path.join(nm,'@tesseract.js-data/eng')).filter(f=>/eng\.traineddata(\.gz)?$/.test(f));
+const pick=all.find(f=>/best_int/.test(f)&&f.endsWith('.gz'))||all.find(f=>f.endsWith('.gz'))||all[0];
+if(!pick)throw new Error('eng.traineddata не найден');
+const gz=pick.endsWith('.gz');put(pick,'lang/eng.traineddata'+(gz?'.gz':''));
+fs.writeFileSync(path.join(V,'config.json'),JSON.stringify({gzip:gz}));files.push('config.json');
+fs.writeFileSync(path.join(V,'files.json'),JSON.stringify(files));
+console.log('Готово: папка dist/ (OCR встроен).');

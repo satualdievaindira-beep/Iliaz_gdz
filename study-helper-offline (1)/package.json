@@ -1,0 +1,1 @@
+{"name":"study-helper","version":"1.0.0","private":true,"scripts":{"build":"node scripts/build.js"},"dependencies":{"tesseract.js":"5.1.1","tesseract.js-core":"5.1.1","@tesseract.js-data/eng":"1.0.0"}}
